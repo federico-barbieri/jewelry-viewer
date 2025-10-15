@@ -1,6 +1,21 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
+import QRCode from 'qrcode';
+
+// Generate QR code for mobile access
+window.addEventListener('load', () => {
+  const currentUrl = window.location.href;
+  const qrContainer = document.getElementById('qr-code');
+  
+  if (qrContainer && window.innerWidth > 768) {
+    QRCode.toCanvas(currentUrl, { width: 150 }, (error, canvas) => {
+      if (!error) {
+        qrContainer.appendChild(canvas);
+      }
+    });
+  }
+});
 
 
 

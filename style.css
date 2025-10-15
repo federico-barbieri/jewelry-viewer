@@ -350,3 +350,23 @@
       height: 300px !important;
     }
   }
+
+  .desktop-ar-message {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    padding: 1rem 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+  
+  /* Hide on mobile, show on desktop */
+  @media (max-width: 768px) {
+    .desktop-ar-message {
+      display: none;
+    }
+  }
